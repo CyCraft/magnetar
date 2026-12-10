@@ -21,3 +21,6 @@ dist-ssr
 .turbo
 
 *.local
+
+.firebase/
+.cloudflare/

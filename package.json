@@ -17,7 +17,8 @@
     "dep:update-major": "ncu -ws -u && echo \"review git changes and install with npm i\"",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:deploy": "npm run docs:build && firebase deploy --only hosting && git add -A && git commit -m \"chore: deploy\"",
+    "docs:prepare-cloudflare": "node scripts/prepare-cloudflare.mjs",
+    "docs:deploy": "cf deploy --prebuilt",
     "docs:serve": "vitepress serve docs",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
@@ -40,6 +41,8 @@
     "chart.js": "^4.5.1"
   },
   "devDependencies": {
+    "@cloudflare/build-output-utils": "0.9.10",
+    "@cloudflare/config": "0.30.2",
     "@cycraft/eslint": "^0.4.11",
     "@cycraft/run-ts": "^0.0.7",
     "@cycraft/tsconfig": "^0.1.2",
@@ -52,6 +55,7 @@
     "array-shuffle": "^3.0.0",
     "browser-env": "^3.3.0",
     "bumpp": "^12.3.0",
+    "cf": "1.0.0-beta.28",
     "coloncli": "^0.1.5",
     "copyfiles": "^2.4.1",
     "del-cli": "^5.1.0",

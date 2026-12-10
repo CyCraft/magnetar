@@ -19,6 +19,20 @@ npm i magnetar
 
 [magnetar.cycraft.co](https://magnetar.cycraft.co)
 
+### Documentation hosting
+
+The VitePress documentation is hosted as Cloudflare Workers static assets. To build and package the site locally:
+
+```sh
+npm run docs:build
+npm run docs:prepare-cloudflare
+npm run docs:deploy -- --dry-run
+```
+
+Pull requests build a downloadable website artifact without Cloudflare credentials. Production deployments run from `main` using the GitHub `Production` environment, which must be restricted to `main` and contain the `CLOUDFLARE_API_TOKEN` environment secret.
+
+The production custom domain, `magnetar.cycraft.co`, is managed separately in the Cloudflare dashboard. Keep the deployment token scoped to Individual Workers Editor for `magnetar-docs`; it does not need DNS or zone permissions. Firebase remains a dependency of the Firestore plugins, development apps, and emulator tests, not the documentation host.
+
 ## Meet the family
 
 ![](media/familar-hero.png?raw=true)
